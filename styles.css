@@ -1177,15 +1177,19 @@ body.theme-escuro .portfolio-stat { background-color: rgba(0, 0, 0, 0.12); }
 
   .calc-history { margin-top: 0; }
 
-  #calc-pct.active, #tab-config.active {
+  #calc-pct.active {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
     align-items: start;
   }
 
-  #calc-pct .card, #tab-config .card { margin-bottom: 0; }
-  .app-version { grid-column: 1 / -1; }
+  #calc-pct .card { margin-bottom: 0; }
+
+  /* Cartões de alturas diferentes: empilhados por coluna, sem buracos entre eles */
+  #tab-config.active { columns: 2; column-gap: 1.25rem; }
+  #tab-config .card { break-inside: avoid; }
+  .app-version { column-span: all; }
 
   .cart-cols {
     display: grid;
