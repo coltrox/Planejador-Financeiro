@@ -1,6 +1,10 @@
 # Meu Planejador Financeiro
 
-Calculadora, simulador de investimentos e carteira, com letras grandes e fáceis de ler: [finance-vo.vercel.app](https://finance-vo.vercel.app)
+Calculadora, simulador de investimentos e carteira em um só lugar: [finance-vo.vercel.app](https://finance-vo.vercel.app)
+
+## Por que eu fiz
+
+Meu avô não enxerga tão bem, e percebi que isso era um problema na hora de cuidar do dinheiro dele. Para resolver, fiz um planejador financeiro acessível, com letras grandes que dá para aumentar, modo de alto contraste e textos simples.
 
 ## Tecnologias
 
