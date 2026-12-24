@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- ===================== TOPO ===================== -->
   <header class="topbar">
@@ -34,7 +35,29 @@
     </div>
   </header>
 
-  <main class="container">
+  <!-- ===================== NAVEGAÇÃO ===================== -->
+  <nav class="bottom-nav" aria-label="Menu principal">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn" data-tab="calc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="18"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+        <span>Calculadora</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="sim">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span>Simulador</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+        <span>Carteira</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="config">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span>Ajustes</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container" id="conteudo" tabindex="-1">
 
     <!-- ===================== CALCULADORA ===================== -->
     <section id="tab-calc" class="tab-panel" aria-label="Calculadora">
@@ -45,6 +68,7 @@
 
       <div id="calc-basic" class="sub-panel active">
         <div class="calc-wrap">
+          <div class="calc-main">
           <div class="calc-display" aria-live="polite">
             <div class="calc-expr" id="calcExpr"></div>
             <div class="calc-value" id="calcValue">0</div>
@@ -81,8 +105,9 @@
             <button type="button" class="btn btn-secondary" id="calcCopyBtn">Copiar</button>
             <button type="button" class="btn btn-secondary" id="calcShareBtn">Compartilhar</button>
           </div>
+          </div>
 
-          <div class="card" style="margin-top:1.25rem;">
+          <div class="card calc-history">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
               <h2 class="section-title" style="margin:0;">Histórico</h2>
               <button type="button" class="btn btn-secondary btn-small" id="calcClearHistoryBtn">Limpar</button>
@@ -170,6 +195,7 @@
           <h2 class="section-title">Quanto meu dinheiro vai render?</h2>
           <p class="section-desc">Preencha os valores e veja o resultado na hora.</p>
 
+          <div class="work-cols">
           <div class="form-grid">
             <div class="form-group">
               <label for="simInitial">Valor inicial (quanto já tem)</label>
@@ -228,6 +254,7 @@
             </div>
           </div>
 
+          <div class="work-out">
           <div class="result-highlight" aria-live="polite">
             <div class="result-main-label" id="simResultLabel">Valor final estimado</div>
             <div class="result-main-value" id="simResultTotal">R$ 0,00</div>
@@ -281,6 +308,8 @@
               Imprimir / PDF
             </button>
           </div>
+          </div>
+          </div>
         </div>
       </div>
 
@@ -290,6 +319,7 @@
           <h2 class="section-title">Quanto preciso guardar para chegar lá?</h2>
           <p class="section-desc">Informe quanto quer juntar e em quanto tempo.</p>
 
+          <div class="work-cols">
           <div class="form-grid">
             <div class="form-group">
               <label for="goalTarget">Quanto quero juntar</label>
@@ -330,6 +360,7 @@
             </div>
           </div>
 
+          <div class="work-out">
           <div class="result-highlight" aria-live="polite">
             <div class="result-main-label">Para chegar em <span id="goalTargetDisplay"></span> em <span id="goalTimeDisplay"></span>:</div>
 
@@ -353,6 +384,8 @@
             <button type="button" class="btn btn-primary" id="goalShareBtn">Compartilhar</button>
             <button type="button" class="btn btn-secondary" id="goalToSimBtn">Simular guardando esse valor</button>
           </div>
+          </div>
+          </div>
         </div>
       </div>
 
@@ -362,6 +395,7 @@
           <h2 class="section-title">Qual investimento rende mais?</h2>
           <p class="section-desc">Compara os tipos de investimento com os mesmos valores. Já desconta o Imposto de Renda quando tem.</p>
 
+          <div class="work-cols">
           <div class="form-grid">
             <div class="form-group">
               <label for="cmpInitial">Valor inicial</label>
@@ -383,6 +417,7 @@
             </div>
           </div>
 
+          <div class="work-out">
           <div class="compare-list" id="compareList"></div>
 
           <div class="btn-row">
@@ -390,6 +425,8 @@
             <button type="button" class="btn btn-primary" id="cmpShareBtn">Compartilhar</button>
           </div>
           <p class="helper-text" style="margin-top:0.75rem;">As taxas podem ser ajustadas em Ajustes → Taxas dos investimentos.</p>
+          </div>
+          </div>
         </div>
       </div>
       <!-- Salvas -->
@@ -481,11 +518,13 @@
         </form>
       </div>
 
+      <div class="cart-cols">
       <div class="card">
         <h2 class="section-title" style="margin-bottom:0.85rem;">Meus investimentos</h2>
         <div id="portfolioList" class="portfolio-list"></div>
       </div>
 
+      <div class="cart-side">
       <div class="card" id="chartCard">
         <h2 class="section-title" style="margin-bottom:0.85rem;">Divisão da carteira</h2>
         <div class="chart-layout">
@@ -499,13 +538,15 @@
         <p class="section-desc">Considerando a taxa de cada investimento, sem novos depósitos.</p>
         <div class="projection-grid" id="projectionGrid"></div>
       </div>
+      </div>
+      </div>
     </section>
 
     <!-- ===================== AJUSTES ===================== -->
     <section id="tab-config" class="tab-panel" aria-label="Ajustes">
       <div class="card install-card hidden" id="installCard">
-        <h2 class="section-title">Instalar no celular</h2>
-        <p class="section-desc" style="margin-bottom:0.75rem;">Coloca o ícone na tela inicial e abre como um aplicativo, mesmo sem internet.</p>
+        <h2 class="section-title" id="installTitle">Instalar no celular</h2>
+        <p class="section-desc" id="installDesc" style="margin-bottom:0.75rem;">Coloca o ícone na tela inicial e abre como um aplicativo, mesmo sem internet.</p>
         <button type="button" class="btn btn-primary btn-block hidden" id="installBtn">Instalar aplicativo</button>
         <ol class="install-steps hidden" id="installIOS">
           <li>Toque no botão <strong>Compartilhar</strong> (quadrado com seta para cima) do Safari.</li>
@@ -515,6 +556,11 @@
         <ol class="install-steps hidden" id="installOther">
           <li>Abra o menu do navegador (⋮ no canto da tela).</li>
           <li>Toque em <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+        </ol>
+        <ol class="install-steps hidden" id="installDesktop">
+          <li>Abra o site no <strong>Chrome</strong> ou no <strong>Edge</strong>.</li>
+          <li>Clique no ícone de instalar, no fim da barra de endereço.</li>
+          <li>Clique em <strong>Instalar</strong>.</li>
         </ol>
       </div>
 
@@ -582,28 +628,6 @@
       <p class="app-version" id="appVersion"></p>
     </section>
   </main>
-
-  <!-- ===================== NAVEGAÇÃO ===================== -->
-  <nav class="bottom-nav" aria-label="Menu principal">
-    <div class="bottom-nav-inner">
-      <button type="button" class="nav-btn" data-tab="calc">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="18"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
-        <span>Calculadora</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="sim">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-        <span>Simulador</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="cart">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-        <span>Carteira</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="config">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-        <span>Ajustes</span>
-      </button>
-    </div>
-  </nav>
 
   <!-- Modal de confirmação -->
   <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

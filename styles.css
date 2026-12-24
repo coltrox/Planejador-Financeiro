@@ -131,6 +131,29 @@ button { font-family: inherit; }
   padding: 0 1rem;
 }
 
+/* ---------- Teclado ---------- */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 3000;
+  padding: 0.75rem 1.15rem;
+  border-radius: var(--radius-md);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+main { scroll-margin-top: 7rem; }
+main:focus { outline: none; }
+
+button:focus-visible, a:focus-visible, summary:focus-visible, input[type="checkbox"]:focus-visible {
+  outline: 4px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
 /* ---------- Topo ---------- */
 .topbar {
   background-color: var(--bg-card);
@@ -674,6 +697,7 @@ table.data-table td.strong { font-weight: 800; }
 
 /* ---------- Calculadora ---------- */
 .calc-wrap { max-width: 520px; margin: 0 auto; }
+.calc-history { margin-top: 1.25rem; }
 
 .calc-display {
   background-color: var(--bg-card);
@@ -1056,6 +1080,139 @@ body.theme-escuro .portfolio-stat { background-color: rgba(0, 0, 0, 0.12); }
 /* ---------- Responsivo ---------- */
 @media (min-width: 900px) {
   .bottom-nav-inner { max-width: 760px; }
+}
+
+/* Computador: menu na lateral e conteúdo em colunas.
+   As colunas dependem do espaço em rem: com a letra maior, voltam a ser uma só. */
+@media (min-width: 1100px) {
+  body {
+    --topbar-h: 5rem;
+    --side-w: 13.5rem;
+    overflow-x: visible;
+    padding-bottom: 1.5rem;
+    padding-left: var(--side-w);
+  }
+
+  html { overflow-x: visible; }
+
+  .container { max-width: 84rem; padding: 0 2rem; }
+
+  .topbar {
+    height: var(--topbar-h);
+    margin: 0 0 1.5rem calc(var(--side-w) * -1);
+    padding: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .topbar .container { max-width: none; padding: 0 1.25rem; }
+  .brand-title { font-size: 1.3rem; }
+
+  .bottom-nav {
+    top: var(--topbar-h);
+    right: auto;
+    width: var(--side-w);
+    z-index: 90;
+    padding: 1.25rem 0.75rem;
+    border-top: none;
+    border-right: 2px solid var(--border-color);
+    box-shadow: none;
+    overflow-y: auto;
+  }
+
+  .bottom-nav-inner { grid-template-columns: 1fr; gap: 0.5rem; }
+
+  .nav-btn {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-md);
+    font-size: 1.05rem;
+  }
+
+  .nav-btn:hover { background-color: var(--bg-subtle); color: var(--text-primary); }
+  .nav-btn.active { background-color: var(--primary-light); color: var(--primary); }
+
+  .nav-btn.active::before {
+    top: 0.6rem;
+    bottom: 0.6rem;
+    left: 0;
+    right: auto;
+    width: 5px;
+    height: auto;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .toast-message { bottom: 1.5rem; }
+
+  main { container-type: inline-size; }
+}
+
+@container (min-width: 44rem) {
+  .work-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .work-cols > .form-grid { grid-template-columns: 1fr; }
+  .work-cols .preset-grid { grid-template-columns: repeat(2, 1fr); }
+  .work-out > :first-child { margin-top: 0; }
+
+  .calc-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    max-width: none;
+    margin: 0;
+  }
+
+  /* As teclas encolhem um pouco em telas baixas, para a calculadora caber inteira */
+  .calc-main .key { min-height: clamp(3.2rem, 8.5vh, 4.6rem); }
+  .calc-main .calc-display { min-height: clamp(5.5rem, 14vh, 7.2rem); }
+
+  .calc-history { margin-top: 0; }
+
+  #calc-pct.active, #tab-config.active {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  #calc-pct .card, #tab-config .card { margin-bottom: 0; }
+  .app-version { grid-column: 1 / -1; }
+
+  .cart-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .cart-side .chart-layout { grid-template-columns: 1fr; }
+  .quick-action { flex-direction: row; min-height: 3.5rem; gap: 0.5rem; font-size: 1rem; }
+
+  .portfolio-summary-banner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    column-gap: 1.5rem;
+  }
+
+  .portfolio-stats { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+}
+
+@container (min-width: 68rem) {
+  .work-cols > .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 @media (max-width: 768px) {

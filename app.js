@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.1.0';
+  const APP_VERSION = '2.2.0';
   const STORAGE_KEY = 'meu_planejador_financeiro_avo_v1';
 
   const CATEGORIES = [
@@ -366,7 +366,11 @@
      Navegação
      ------------------------------------------------------------------ */
   function switchTab(tab) {
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      const active = b.dataset.tab === tab;
+      b.classList.toggle('active', active);
+      if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
     state.settings.lastTab = tab;
     save();
@@ -380,6 +384,7 @@
 
     document.querySelectorAll('.segmented').forEach(group => {
       group.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
         btn.addEventListener('click', () => switchSub(group, btn.dataset.sub));
       });
     });
@@ -390,7 +395,10 @@
   }
 
   function switchSub(group, subId) {
-    group.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.sub === subId));
+    group.querySelectorAll('.seg-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.sub === subId);
+      b.setAttribute('aria-pressed', String(b.dataset.sub === subId));
+    });
     const section = group.parentElement;
     section.querySelectorAll(':scope > .sub-panel').forEach(p => p.classList.toggle('active', p.id === subId));
   }
@@ -583,6 +591,9 @@
       const tag = (document.activeElement && document.activeElement.tagName) || '';
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // Enter em um botão fora do teclado da calculadora aciona o botão, não a conta
+      const control = document.activeElement && document.activeElement.closest('button, a, summary');
+      if (e.key === 'Enter' && control && !control.closest('#calcKeys')) return;
       const map = { Enter: '=', '=': '=', Backspace: 'back', Escape: 'C', Delete: 'C', ',': ',', '.': ',', '%': '%', '+': '+', '-': '-', '*': '*', x: '*', '/': '/' };
       let k = /^[0-9]$/.test(e.key) ? e.key : map[e.key];
       if (k) { e.preventDefault(); calcPress(k); }
@@ -1701,10 +1712,16 @@
     if (isStandalone()) { card.classList.add('hidden'); return; }
     const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isMobile = isIOS || /android|mobile/i.test(navigator.userAgent);
     card.classList.remove('hidden');
+    $('installTitle').textContent = isMobile ? 'Instalar no celular' : 'Instalar no computador';
+    $('installDesc').textContent = isMobile
+      ? 'Coloca o ícone na tela inicial e abre como um aplicativo, mesmo sem internet.'
+      : 'Coloca o ícone no computador e abre em uma janela própria, mesmo sem internet.';
     $('installBtn').classList.toggle('hidden', !deferredPrompt);
     $('installIOS').classList.toggle('hidden', !!deferredPrompt || !isIOS);
-    $('installOther').classList.toggle('hidden', !!deferredPrompt || isIOS);
+    $('installOther').classList.toggle('hidden', !!deferredPrompt || isIOS || !isMobile);
+    $('installDesktop').classList.toggle('hidden', !!deferredPrompt || isMobile);
   }
 
   function initInstall() {
